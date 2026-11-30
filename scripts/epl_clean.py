@@ -102,6 +102,51 @@ class Ctx:
         for c in present:
             self.dropped.setdefault(name, []).append((c, reason))
 
+    def summary(self) -> pd.DataFrame:
+        """Returns a high-level overview table of all datasets currently loaded."""
+        data = []
+        for name, df in self.frames.items():
+            data.append({
+                "dataset": name,
+                "rows": df.shape[0],
+                "columns": df.shape[1],
+                "memory_kb": round(df.memory_usage(deep=True).sum() / 1024, 2)
+            })
+        if not data:
+            return pd.DataFrame(columns=["dataset", "rows", "columns", "memory_kb"])
+        return pd.DataFrame(data)
+
+    def show_log(self, step: int | None = None, dataset: str | None = None) -> pd.DataFrame:
+        """Returns the pipeline audit trail, optionally filtered by step or dataset."""
+        if not self.log:
+            return pd.DataFrame(columns=["step", "dataset", "action", "rows_affected", "detail"])
+
+        filtered = self.log
+        if step is not None:
+            filtered = [entry for entry in filtered if entry["step"] == step]
+        if dataset is not None:
+            filtered = [entry for entry in filtered if entry["dataset"] == dataset]
+
+        return pd.DataFrame(filtered)
+
+    def show_dropped(self, dataset: str | None = None) -> pd.DataFrame:
+        """Flattens dropped columns into an audit table, optionally filtered by dataset."""
+        rows = []
+        for ds, cols in self.dropped.items():
+            if dataset is not None and ds != dataset:
+                continue
+            for col, reason in cols:
+                rows.append({"dataset": ds, "column": col, "reason": reason})
+        if not rows:
+            return pd.DataFrame(columns=["dataset", "column", "reason"])
+        return pd.DataFrame(rows)
+
+    def show_teams(self) -> pd.DataFrame:
+        """Returns the set of canonical teams as a sorted DataFrame."""
+        if not self.canonical_teams:
+            return pd.DataFrame(columns=["canonical_team"])
+        return pd.DataFrame({"canonical_team": sorted(list(self.canonical_teams))})
+
 
 def clean_header(c: str) -> str:
     """Remove stray BOM bytes (also in their mojibake form 'ï»¿') and whitespace from a header."""
