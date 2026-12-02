@@ -189,9 +189,11 @@ flowchart LR
     S3 --> S4["4. Python Analysis<br/>(cleaning, EDA, stats, visuals)"]
     S2 --> S5["5. MySQL Database"]
     S5 --> S6["6. SQL Analysis"]
-    S6 --> S7["7. Power BI Dashboard"]
-    S4 --> S8["8. Final Insights & Report"]
-    S7 --> S8
+    S6 --> S7["7. Tableau Dashboard"]
+    S6 --> S8["8. Power BI Dashboard"]
+    S4 --> S9["8. Final Insights & Report"]
+    S7 --> S9
+    S8 --> S9
 ```
 
 | Stage | Activities | Status |
