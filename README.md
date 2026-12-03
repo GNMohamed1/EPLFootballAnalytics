@@ -13,7 +13,6 @@ An end-to-end Data Analytics project: data collection, validation, Python analys
 ![Code License](https://img.shields.io/badge/code-MIT-green)
 ![Docs License](https://img.shields.io/badge/docs-CC%20BY%204.0-blue)
 
-**Helwan National University** · Business Informatics and Digital Transformation
 
 </div>
 
