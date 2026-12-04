@@ -165,7 +165,7 @@ def build_pdf(tables, questions, results, alpha, out="report.pdf"):
     for r in results:
         story += centred_page(question_page(tables, lookup[r["id"]], r, alpha))
 
-    SimpleDocTemplate(out, pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
+    SimpleDocTemplate(Path('../../reports') / out, pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
                       topMargin=TOP, bottomMargin=MARGIN,
-                      title="Pitchside - Premier League Statistical Report"
+                      title="Pitchside - Soccer Statistical Report"
                       ).build(story[:-1], onFirstPage=draw_cover, onLaterPages=draw_page)

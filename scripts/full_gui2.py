@@ -8,6 +8,7 @@ Modules (sidebar pages)
     Overview   status of your datasets and shortcuts
     Pipeline   scrape FBref + football-data.co.uk, then clean the files
     Modeling   turn the clean files into a star schema (dimensions + facts)
+    Analysis   run statistical tests, generate charts and build the PDF report
 
 Add a module
     1. Subclass ``Page`` and build your widgets in ``build()``.
@@ -22,6 +23,8 @@ Place this file next to ``epl_scrap.py`` and the ``football_dwh`` folder, then r
 """
 from __future__ import annotations
 
+import importlib
+import json
 import logging
 import queue
 import re
@@ -56,6 +59,26 @@ try:
 except ImportError:
     DWH_AVAILABLE = False
     FACT_BUILDERS, PRIMARY_KEYS = {}, {}
+
+DATAANALYSIS_DIR = Path(__file__).resolve().parent / "dataanalysis"
+try:
+    import yaml  # type: ignore
+    _parent_dir = str(Path(__file__).resolve().parent)
+    if _parent_dir not in sys.path:
+        sys.path.insert(0, _parent_dir)
+    if DATAANALYSIS_DIR.is_dir() and str(DATAANALYSIS_DIR) not in sys.path:
+        sys.path.insert(0, str(DATAANALYSIS_DIR))
+    import data as da_data  # type: ignore
+    import tests as da_tests  # type: ignore
+    import charts as da_charts  # type: ignore
+    import pdf_report as da_pdf_report  # type: ignore
+    import report as da_report  # type: ignore
+    da_main = importlib.import_module("dataanalysis.__main__")
+    ANALYSIS_AVAILABLE = True
+except Exception:
+    ANALYSIS_AVAILABLE = False
+    yaml = None  # type: ignore
+    da_data = da_tests = da_charts = da_pdf_report = da_report = da_main = None  # type: ignore
 
 
 # =============================================================================
@@ -771,15 +794,16 @@ class OverviewPage(Page):
     description = "The state of your data at a glance"
 
     def build(self) -> None:
-        self.grid_columnconfigure((0, 1, 2, 3), weight=1, uniform="stat")
+        self.grid_columnconfigure((0, 1, 2, 3, 4), weight=1, uniform="stat")
         self.stats: dict[str, tuple[ctk.CTkLabel, ctk.CTkLabel]] = {}
         for col, (key, title) in enumerate((("raw", "Raw tables"),
                                             ("matches", "Matches file"),
                                             ("clean", "Clean outputs"),
-                                            ("model", "Model tables"))):
+                                            ("model", "Model tables"),
+                                            ("analysis", "Analysis report"))):
             card = Card(self, title)
             card.grid(row=0, column=col, sticky="nsew",
-                      padx=(0 if col == 0 else 6, 0 if col == 3 else 6))
+                      padx=(0 if col == 0 else 6, 0 if col == 4 else 6))
             value = ctk.CTkLabel(card.body, text="—", font=font(30, True),
                                  text_color=TEXT, anchor="w")
             value.grid(row=0, column=0, sticky="ew")
@@ -789,9 +813,9 @@ class OverviewPage(Page):
             self.stats[key] = (value, note)
 
         start = Card(self, "Start here",
-                     "Scrape the seasons you need, clean them, then model "
-                     "them into dimension and fact tables.")
-        start.grid(row=1, column=0, columnspan=4, sticky="ew", pady=(12, 0))
+                     "Scrape the seasons you need, clean them, model them into "
+                     "dimension and fact tables, then run statistical analysis.")
+        start.grid(row=1, column=0, columnspan=5, sticky="ew", pady=(12, 0))
         start.body.grid_columnconfigure(0, weight=0)
         primary_button(start.body, "Open pipeline",
                        lambda: self.app.show("pipeline"), width=180).grid(
@@ -828,6 +852,17 @@ class OverviewPage(Page):
         self._set("model", f"{built}/{len(tables)}" if tables else "—",
                   "tables written" if model else "no folder selected",
                   bool(tables) and built == len(tables))
+
+        a_out = self.app.analysis_out_var.get().strip()
+        pdf_ok = bool(a_out) and (Path(a_out) / "report.pdf").is_file()
+        json_ok = bool(a_out) and (Path(a_out) / "results.json").is_file()
+        if pdf_ok:
+            self._set("analysis", "Ready", "report.pdf", True)
+        elif json_ok:
+            self._set("analysis", "Tests", "results.json only", False)
+        else:
+            self._set("analysis", "—",
+                      "no report yet" if a_out else "no folder selected", False)
 
 
 # =============================================================================
@@ -1049,7 +1084,156 @@ class ModelingPage(Page):
 # =============================================================================
 # MODULE REGISTRY  —  add new pages here
 # =============================================================================
-PAGES: list[type[Page]] = [OverviewPage, PipelinePage, ModelingPage]
+
+
+# =============================================================================
+# MODULE: DATA ANALYSIS  (dataanalysis)
+# =============================================================================
+class AnalysisPage(Page):
+    key = "analysis"
+    title = "Data analysis"
+    description = "Run statistical tests, generate charts and build the PDF report"
+
+    def build(self) -> None:
+        app = self.app
+        self.grid_columnconfigure(0, weight=0, minsize=450)
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+
+        left = ctk.CTkScrollableFrame(
+            self, fg_color="transparent", corner_radius=0, width=430,
+            scrollbar_button_color=BORDER, scrollbar_button_hover_color=TEAL)
+        left.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
+        left.grid_columnconfigure(0, weight=1)
+
+        card = Card(left, "4 · Analyse", "Statistical tests, charts & PDF report")
+        card.grid(row=0, column=0, sticky="ew", pady=(0, 12))
+        body = card.body
+        row = 0
+        for label, var, kind in (
+                ("Modeled data folder", app.analysis_in_var, "folder"),
+                ("Output folder", app.analysis_out_var, "folder"),
+                ("Questions file (YAML)", app.questions_var, "yaml")):
+            ctk.CTkLabel(body, text=label, font=font(11), text_color=MUTED,
+                         anchor="w", height=18).grid(
+                row=row, column=0, columnspan=2, sticky="w")
+            ctk.CTkEntry(body, textvariable=var, height=32, corner_radius=8,
+                         fg_color=FIELD, border_color=BORDER, border_width=1,
+                         text_color=TEXT, font=font(12)).grid(
+                row=row + 1, column=0, sticky="ew", pady=(0, 6))
+            ghost_button(body, "Browse",
+                         lambda v=var, k=kind: self._browse(v, k), width=76).grid(
+                row=row + 1, column=1, padx=(8, 0), pady=(0, 6))
+            row += 2
+
+        ctk.CTkLabel(body, text="Significance level (alpha)", font=font(11),
+                     text_color=MUTED, anchor="w", height=18).grid(
+            row=row, column=0, columnspan=2, sticky="w")
+        ctk.CTkEntry(body, textvariable=app.alpha_var, height=32, corner_radius=8,
+                     fg_color=FIELD, border_color=BORDER, border_width=1,
+                     text_color=TEXT, font=font(12)).grid(
+            row=row + 1, column=0, columnspan=2, sticky="ew", pady=(0, 10))
+        row += 2
+
+        app.analysis_btn = primary_button(
+            body, "Run full analysis", lambda: app._on_analysis("full"))
+        app.analysis_btn.grid(row=row, column=0, columnspan=2, sticky="ew", pady=(2, 8))
+
+        btns = ctk.CTkFrame(body, fg_color="transparent")
+        btns.grid(row=row + 1, column=0, columnspan=2, sticky="ew", pady=(0, 6))
+        btns.grid_columnconfigure((0, 1), weight=1, uniform="abtn")
+        app.analysis_tests_btn = ghost_button(
+            btns, "Run tests only", lambda: app._on_analysis("tests"))
+        app.analysis_tests_btn.grid(row=0, column=0, sticky="ew", padx=(0, 4))
+        app.analysis_charts_btn = ghost_button(
+            btns, "Generate charts", lambda: app._on_analysis("charts"))
+        app.analysis_charts_btn.grid(row=0, column=1, sticky="ew", padx=(4, 0))
+
+        btns2 = ctk.CTkFrame(body, fg_color="transparent")
+        btns2.grid(row=row + 2, column=0, columnspan=2, sticky="ew")
+        btns2.grid_columnconfigure((0, 1), weight=1, uniform="abtn2")
+        app.analysis_pdf_btn = ghost_button(
+            btns2, "Build PDF report", lambda: app._on_analysis("pdf"))
+        app.analysis_pdf_btn.grid(row=0, column=0, sticky="ew", padx=(0, 4))
+        app.analysis_open_pdf_btn = ghost_button(
+            btns2, "Open PDF report", app._open_analysis_pdf)
+        app.analysis_open_pdf_btn.grid(row=0, column=1, sticky="ew", padx=(4, 0))
+
+        if not ANALYSIS_AVAILABLE:
+            app.analysis_btn.configure(state="disabled", fg_color=BORDER,
+                                       text="dataanalysis folder not found")
+            for b in (app.analysis_tests_btn, app.analysis_charts_btn, app.analysis_pdf_btn):
+                b.configure(state="disabled")
+
+        sections_card = Card(left, "Question sections", "Choose which sections to include")
+        sections_card.grid(row=1, column=0, sticky="ew")
+        sbody = sections_card.body
+        sbar = ctk.CTkFrame(sbody, fg_color="transparent")
+        sbar.grid(row=0, column=0, sticky="ew", pady=(0, 6))
+        sbar.grid_columnconfigure((0, 1), weight=1)
+        ghost_button(sbar, "Select all", lambda: self._set_all_sections(True),
+                     height=28).grid(row=0, column=0, sticky="ew", padx=(0, 4))
+        ghost_button(sbar, "Clear", lambda: self._set_all_sections(False),
+                     height=28).grid(row=0, column=1, sticky="ew", padx=(4, 0))
+
+        self.sections_frame = ctk.CTkFrame(sbody, fg_color="transparent")
+        self.sections_frame.grid(row=1, column=0, sticky="ew")
+        self.sections_frame.grid_columnconfigure(0, weight=1)
+        app.analysis_page_ref = self
+        self.refresh_sections()
+
+        right = ctk.CTkFrame(self, fg_color="transparent")
+        right.grid(row=0, column=1, sticky="nsew")
+        right.grid_columnconfigure(0, weight=1)
+        right.grid_rowconfigure(1, weight=1)
+
+        res_card = Card(right, "Analysis results",
+                        "Test statistics and Holm-adjusted p-values appear after a run")
+        res_card.grid(row=0, column=0, sticky="ew", pady=(0, 12))
+        app.analysis_summary_lbl = ctk.CTkLabel(
+            res_card.body, text="No results yet", font=font(11, True),
+            text_color=MUTED, anchor="w")
+        app.analysis_summary_lbl.grid(row=0, column=0, sticky="ew", pady=(0, 6))
+
+        app.analysis_results_frame = ctk.CTkScrollableFrame(
+            res_card.body, fg_color="transparent", corner_radius=0, height=220,
+            scrollbar_button_color=BORDER, scrollbar_button_hover_color=TEAL)
+        app.analysis_results_frame.grid(row=1, column=0, sticky="nsew")
+        app.analysis_results_frame.grid_columnconfigure(0, weight=1)
+
+        console_card(right, app).grid(row=1, column=0, sticky="nsew")
+
+    def _browse(self, var: tk.StringVar, kind: str) -> None:
+        if kind == "yaml":
+            self.app._pick(var, "yaml",
+                           filetypes=[("YAML", "*.yaml *.yml"), ("All files", "*.*")])
+            self.refresh_sections()
+        else:
+            self.app._pick(var, kind)
+
+    def _set_all_sections(self, val: bool) -> None:
+        for var in self.app.section_vars.values():
+            var.set(val)
+
+    def refresh_sections(self) -> None:
+        for child in self.sections_frame.winfo_children():
+            child.destroy()
+        counts = self.app._load_questions_meta()
+        if not counts:
+            ctk.CTkLabel(self.sections_frame, text="No questions loaded",
+                         font=font(11), text_color=MUTED, anchor="w").grid(
+                row=0, column=0, sticky="w")
+            return
+        for i, (sec, cnt) in enumerate(counts.items()):
+            var = self.app.section_vars.setdefault(sec, tk.BooleanVar(value=True))
+            ctk.CTkCheckBox(
+                self.sections_frame, text=f"{sec} ({cnt})", variable=var,
+                font=font(12), text_color=TEXT, fg_color=TEAL,
+                hover_color=TEAL_DARK, border_color=BORDER,
+                checkbox_width=18, checkbox_height=18, border_width=2).grid(
+                row=i, column=0, sticky="w", pady=3)
+
+PAGES: list[type[Page]] = [OverviewPage, PipelinePage, ModelingPage, AnalysisPage]
 
 CLEAN_STEPS = [
     "Load raw CSVs",
@@ -1082,6 +1266,7 @@ class PitchsideLab(ctk.CTk):
         self.scrape_running = False
         self.clean_running = False
         self.model_running = False
+        self.analysis_running = False
         self.consoles: list[tk.Text] = []
         self.table_counts: dict[str, ctk.CTkLabel] = {}
         self.current_step = 0
@@ -1100,6 +1285,15 @@ class PitchsideLab(ctk.CTk):
         self.model_in_var  = tk.StringVar()
         self.model_out_var = tk.StringVar()
         self.strict     = tk.BooleanVar(value=True)
+        self.analysis_in_var  = tk.StringVar()
+        self.analysis_out_var = tk.StringVar(
+            value=str(DATAANALYSIS_DIR) if DATAANALYSIS_DIR.is_dir() else "")
+        default_q = DATAANALYSIS_DIR / "questions.yaml"
+        self.questions_var = tk.StringVar(
+            value=str(default_q) if default_q.is_file() else "")
+        self.alpha_var = tk.StringVar(value="0.05")
+        self.section_vars: dict[str, tk.BooleanVar] = {}
+        self.analysis_page_ref: AnalysisPage | None = None
         self.auto_model = tk.BooleanVar(value=DWH_AVAILABLE)
         self.fact_vars  = {n: tk.BooleanVar(value=True) for n in FACTS}
         defaults = dwh.LeagueInfo() if DWH_AVAILABLE else None
@@ -1240,12 +1434,12 @@ class PitchsideLab(ctk.CTk):
         page.on_show()
 
     # -------------------------- helpers -------------------------------------
-    def _pick(self, var: tk.StringVar, kind: str) -> None:
+    def _pick(self, var: tk.StringVar, kind: str, filetypes=None) -> None:
         if kind == "folder":
             path = filedialog.askdirectory()
         else:
-            path = filedialog.askopenfilename(
-                filetypes=[("CSV", "*.csv"), ("All files", "*.*")])
+            ft = filetypes or [("CSV", "*.csv"), ("All files", "*.*")]
+            path = filedialog.askopenfilename(filetypes=ft)
         if path:
             var.set(path)
 
@@ -1266,7 +1460,7 @@ class PitchsideLab(ctk.CTk):
 
     @property
     def busy(self) -> bool:
-        return self.scrape_running or self.clean_running or self.model_running
+        return self.scrape_running or self.clean_running or self.model_running or self.analysis_running
 
     def _set_status(self, text: str, color: str) -> None:
         self.status_lbl.configure(text=text, text_color=color)
@@ -1310,6 +1504,13 @@ class PitchsideLab(ctk.CTk):
                 state="disabled" if busy else "normal",
                 fg_color=BORDER if busy else TEAL,
                 text="Building…" if busy and stage == "model" else "Build data model")
+        if ANALYSIS_AVAILABLE:
+            self.analysis_btn.configure(
+                state="disabled" if busy else "normal",
+                fg_color=BORDER if busy else TEAL,
+                text="Analysing…" if busy and stage == "analysis" else "Run full analysis")
+            for b in (self.analysis_tests_btn, self.analysis_charts_btn, self.analysis_pdf_btn):
+                b.configure(state="disabled" if busy else "normal")
         # a model build is a single short call, so it has nothing to stop
         can_stop = busy and stage != "model"
         self.stop_btn.configure(state="normal" if can_stop else "disabled",
@@ -1335,7 +1536,7 @@ class PitchsideLab(ctk.CTk):
     # ========================================================================
     def _begin(self, stage: str, label: str) -> None:
         self.stop_event.clear()
-        if stage != "model":
+        if stage not in ("model", "analysis"):
             self._reset_steps()
         self.progress.set(0)
         self._set_busy(True, stage)
@@ -1626,6 +1827,10 @@ class PitchsideLab(ctk.CTk):
             self._pill("DONE", GOLD)
             self._set_status(f"{len(counts)} tables written  ·  {out}", GOLD)
         self._append(f"\n✓ Model written to {out}\n", "ok")
+        self.analysis_in_var.set(str(out))
+        if not self.analysis_out_var.get().strip():
+            self.analysis_out_var.set(
+                str(DATAANALYSIS_DIR) if DATAANALYSIS_DIR.is_dir() else str(out.parent / "analysis"))
         self.pages["overview"].on_show()
 
     def _on_model_failed(self, message: str) -> None:
@@ -1637,6 +1842,219 @@ class PitchsideLab(ctk.CTk):
         self._set_status("Model not written — see console", ERROR)
         self._append(f"\n✗ {message}\n", "err")
         messagebox.showerror("Pitchside — Modeling", message)
+
+
+    # ========================================================================
+    # ANALYSIS  —  helpers, action, worker, result
+    # ========================================================================
+    def _load_questions_meta(self) -> dict[str, int]:
+        counts: dict[str, int] = {}
+        q_s = self.questions_var.get().strip()
+        if not ANALYSIS_AVAILABLE or not q_s or not Path(q_s).is_file():
+            return counts
+        try:
+            with open(q_s, encoding="utf-8") as f:
+                cfg = yaml.safe_load(f) or {}
+            if "alpha" in cfg:
+                self.alpha_var.set(str(cfg["alpha"]))
+            for q in cfg.get("questions", []):
+                sec = q.get("section", "General")
+                counts[sec] = counts.get(sec, 0) + 1
+        except Exception:
+            pass
+        return counts
+
+    def _on_analysis(self, mode: str = "full") -> None:
+        if self.busy or not ANALYSIS_AVAILABLE:
+            return
+        in_s = self.analysis_in_var.get().strip()
+        out_s = self.analysis_out_var.get().strip()
+        q_s = self.questions_var.get().strip()
+        if not in_s or not out_s or not q_s:
+            messagebox.showerror(
+                "Missing path",
+                "Choose the modeled data folder, output folder and questions YAML file.")
+            return
+        in_dir, out_dir, q_path = Path(in_s), Path(out_s), Path(q_s)
+        if not in_dir.is_dir():
+            messagebox.showerror("Invalid path", f"Modeled data folder not found:\n{in_dir}")
+            return
+        if not q_path.is_file():
+            messagebox.showerror("Invalid path", f"Questions file not found:\n{q_path}")
+            return
+        try:
+            alpha = float(self.alpha_var.get().strip())
+            if not (0.0 < alpha < 1.0):
+                raise ValueError
+        except ValueError:
+            messagebox.showerror("Invalid alpha", "Alpha must be a number between 0 and 1.")
+            return
+
+        selected_sections = {s for s, v in self.section_vars.items() if v.get()}
+        if self.section_vars and not selected_sections:
+            messagebox.showerror("Nothing selected", "Select at least one question section.")
+            return
+
+        if mode == "pdf" and not (out_dir / "results.json").is_file():
+            messagebox.showerror(
+                "Results not found",
+                f"results.json not found in:\n{out_dir}\n\nRun tests first.")
+            return
+
+        self.analysis_running = True
+        self._begin("analysis", "ANALYSING")
+        self._append(f"\n══ ANALYSIS ({mode.upper()})  ·  {in_dir} ══\n", "step")
+        threading.Thread(
+            target=self._analysis_worker,
+            args=(mode, in_dir, out_dir, q_path, alpha, selected_sections),
+            daemon=True,
+        ).start()
+
+    def _analysis_worker(self, mode: str, in_dir: Path, out_dir: Path,
+                         q_path: Path, alpha: float,
+                         selected_sections: set[str]) -> None:
+        try:
+            with open(q_path, encoding="utf-8") as f:
+                config = yaml.safe_load(f) or {}
+            all_questions = config.get("questions", [])
+            questions = [
+                q for q in all_questions
+                if not selected_sections or q.get("section", "General") in selected_sections
+            ]
+            if not questions:
+                raise ValueError("No questions matched the selected sections.")
+
+            out_dir.mkdir(parents=True, exist_ok=True)
+            self.q.put(("analysis_progress", 0.15, "Loading modeled tables…"))
+            da_data.DATA = in_dir
+            tables = da_data.prepare()
+            self.logger.info("Loaded %d analysis tables from %s", len(tables), in_dir)
+
+            if mode in ("full", "tests", "charts"):
+                if self.stop_event.is_set():
+                    self.q.put(("cancelled", "Analysis stopped by user"))
+                    return
+                self.q.put(("analysis_progress", 0.45,
+                            f"Running {len(questions)} statistical tests…"))
+                results = da_main.run(tables, questions)
+                for r in results:
+                    if "error" in r:
+                        self.logger.warning("%s: %s", r["id"], r["error"])
+                    else:
+                        self.logger.info("%s: %s", r["id"], r.get("test", "ok"))
+                res_path = out_dir / "results.json"
+                with open(res_path, "w", encoding="utf-8") as f:
+                    json.dump(results, f, indent=2, ensure_ascii=False)
+                self.logger.info("Saved %s", res_path.name)
+            else:
+                with open(out_dir / "results.json", encoding="utf-8") as f:
+                    results = json.load(f)
+
+            if mode == "charts":
+                fig_dir = out_dir / "figures"
+                fig_dir.mkdir(parents=True, exist_ok=True)
+                lookup = {q["id"]: q for q in all_questions}
+                valid_res = [r for r in results if "error" not in r and r["id"] in lookup]
+                for idx, r in enumerate(valid_res, start=1):
+                    if self.stop_event.is_set():
+                        self.q.put(("cancelled", "Chart generation stopped"))
+                        return
+                    q = lookup[r["id"]]
+                    da_charts.make_chart(tables[q["table"]], q, r, folder=fig_dir)
+                    self.q.put(("analysis_progress",
+                                0.5 + 0.5 * (idx / max(len(valid_res), 1)),
+                                f"Chart {idx}/{len(valid_res)} · {q['id']}"))
+                self.logger.info("Saved %d charts to %s", len(valid_res), fig_dir)
+
+            if mode in ("full", "pdf"):
+                if self.stop_event.is_set():
+                    self.q.put(("cancelled", "Analysis stopped before PDF build"))
+                    return
+                self.q.put(("analysis_progress", 0.8, "Building PDF report…"))
+                pdf_path = (out_dir / "report.pdf").resolve()
+                orig_doc = da_pdf_report.SimpleDocTemplate
+                if not getattr(orig_doc, "_accepts_path", False):
+                    def _str_doc(filename, *args, **kwargs):
+                        return orig_doc(str(filename), *args, **kwargs)
+                    _str_doc._accepts_path = True
+                    da_pdf_report.SimpleDocTemplate = _str_doc
+                da_pdf_report.build_pdf(
+                    tables, all_questions, results, alpha, out=str(pdf_path))
+                self.logger.info("Saved %s", pdf_path)
+
+            self.q.put(("analysis_done", str(out_dir), results, alpha, mode))
+        except Exception:
+            self.q.put(("error", traceback.format_exc()))
+
+    def _on_analysis_done(self, out_dir: Path, results: list[dict],
+                          alpha: float, mode: str) -> None:
+        self._finish()
+        self.progress.set(1.0)
+        self.last_out = out_dir
+        self.open_btn.configure(state="normal", border_color=TEAL)
+
+        answered = [r for r in results if "error" not in r]
+        tested = [r for r in answered if "p_adj" in r]
+        sig = [r for r in tested if r["p_adj"] < alpha]
+        errs = len(results) - len(answered)
+
+        self.analysis_summary_lbl.configure(
+            text=f"{len(answered)}/{len(results)} answered  ·  "
+                 f"{len(sig)}/{len(tested)} significant (α={alpha})  ·  "
+                 f"{errs} error(s)",
+            text_color=GOLD if not errs else AMBER,
+        )
+        for child in self.analysis_results_frame.winfo_children():
+            child.destroy()
+        for i, r in enumerate(results):
+            tile = ctk.CTkFrame(self.analysis_results_frame, fg_color=FIELD, corner_radius=7)
+            tile.grid(row=i, column=0, sticky="ew", pady=2)
+            tile.grid_columnconfigure(1, weight=1)
+            ctk.CTkLabel(tile, text=r["id"], font=font(11, True), text_color=TEAL,
+                         width=46, anchor="w", height=22).grid(
+                row=0, column=0, sticky="w", padx=(10, 6), pady=2)
+            q_text = r.get("question", "")
+            if len(q_text) > 58:
+                q_text = q_text[:55] + "…"
+            ctk.CTkLabel(tile, text=q_text, font=font(11), text_color=TEXT,
+                         anchor="w", height=22).grid(
+                row=0, column=1, sticky="ew", pady=2)
+            if "error" in r:
+                badge, col = "error", ERROR
+            elif "p_adj" in r:
+                p_str = "<0.001" if r["p_adj"] < 0.001 else f"{r['p_adj']:.3f}"
+                if r["p_adj"] < alpha:
+                    badge, col = f"p={p_str} · {r.get('strength', '')}", GOLD
+                else:
+                    badge, col = f"p={p_str} · n.s.", MUTED
+            else:
+                badge, col = r.get("test", "summary").lower(), TEAL
+            ctk.CTkLabel(tile, text=badge, font=font(10, True), text_color=col,
+                         anchor="e", height=22).grid(
+                row=0, column=2, sticky="e", padx=(6, 10), pady=2)
+
+        if errs:
+            self._pill("PARTIAL", AMBER)
+            self._set_status(f"Analysis finished with {errs} error(s)", AMBER)
+        else:
+            self._pill("DONE", GOLD)
+            self._set_status(f"Analysis ({mode}) complete  ·  {out_dir}", GOLD)
+        self._append(f"\n✓ Analysis ({mode}) complete → {out_dir}\n", "ok")
+        self.pages["overview"].on_show()
+
+    def _open_analysis_pdf(self) -> None:
+        out_s = self.analysis_out_var.get().strip()
+        pdf = Path(out_s) / "report.pdf" if out_s else None
+        if not pdf or not pdf.is_file():
+            messagebox.showinfo("Report not found",
+                                "No report.pdf found in the output folder yet.")
+            return
+        if sys.platform == "darwin":
+            subprocess.Popen(["open", str(pdf)])
+        elif sys.platform == "win32":
+            subprocess.Popen(["explorer", str(pdf)])
+        else:
+            subprocess.Popen(["xdg-open", str(pdf)])
 
     # ========================================================================
     # QUEUE POLLING
@@ -1669,6 +2087,11 @@ class PitchsideLab(ctk.CTk):
                     self._on_model_done(Path(msg[1]), msg[2], msg[3])
                 elif kind == "model_failed":
                     self._on_model_failed(msg[1])
+                elif kind == "analysis_progress":
+                    self.progress.set(msg[1])
+                    self._set_status(msg[2], TEAL)
+                elif kind == "analysis_done":
+                    self._on_analysis_done(Path(msg[1]), msg[2], msg[3], msg[4])
                 elif kind == "error":
                     self._on_error(msg[1])
                 elif kind == "cancelled":
@@ -1682,6 +2105,7 @@ class PitchsideLab(ctk.CTk):
         self.clean_running = False
         self.scrape_running = False
         self.model_running = False
+        self.analysis_running = False
         self._set_busy(False)
 
     def _on_scrape_done(self, failed: int) -> None:
@@ -1732,7 +2156,8 @@ class PitchsideLab(ctk.CTk):
 
     def _on_error(self, tb: str) -> None:
         stage = ("Cleaning" if self.clean_running else
-                 "Modeling" if self.model_running else "Scraping")
+                 "Modeling" if self.model_running else
+                 "Analysis" if self.analysis_running else "Scraping")
         if self.model_running:
             self._stop_spinner()
         if self.clean_running:
