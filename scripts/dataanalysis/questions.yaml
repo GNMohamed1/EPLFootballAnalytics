@@ -1,0 +1,204 @@
+alpha: 0.05
+questions:
+- id: LQ1
+  section: League evolution
+  type: summary
+  table: matches
+  text: What is the average number of goals per match each season?
+  group: season
+  value: total_goals
+- id: LQ1b
+  section: League evolution
+  type: kruskal
+  table: matches
+  text: Do goals per match differ between seasons?
+  group: season
+  value: total_goals
+  min_group_size: 1
+- id: LQ3
+  section: League evolution
+  type: summary
+  table: matches
+  text: What percentage of matches did the home side win each season?
+  group: season
+  value: home_win_pct
+- id: SQ1b
+  section: League evolution
+  type: association
+  table: matches
+  text: Does the spread of match results differ between seasons?
+  x: season
+  y: ft_result
+- id: IQ2
+  section: League evolution
+  type: correlation
+  table: team_season
+  text: Is a team's rank related to its rank the season before?
+  x: prev_rank
+  y: league_rank
+  caveat: Promoted teams have no previous rank. The same teams repeat across seasons, so rows are not
+    fully independent.
+- id: TQ1
+  section: Team performance
+  type: correlation
+  table: team_season
+  text: Is scoring more goals linked to more points?
+  x: goals_for
+  y: points
+  caveat: The same teams repeat across seasons, so rows are not fully independent.
+- id: DQ4
+  section: Team performance
+  type: correlation
+  table: team_season
+  text: Is conceding fewer goals linked to more points?
+  x: goals_against
+  y: points
+  caveat: The same teams repeat across seasons, so rows are not fully independent.
+- id: TQ2
+  section: Team performance
+  type: correlation
+  table: team_season
+  text: Is higher possession linked to better results?
+  x: possession
+  y: points_per_match
+  caveat: The same teams repeat across seasons, so rows are not fully independent.
+- id: XQ5
+  section: Team performance
+  type: correlation
+  table: team_season
+  text: Do points move with goal difference?
+  x: goal_diff
+  y: points
+  caveat: The same teams repeat across seasons, so rows are not fully independent.
+- id: TQ3
+  section: Attack
+  type: correlation
+  table: team_season
+  text: Do teams that shoot more score more per shot?
+  x: shots
+  y: goals_per_shot
+  caveat: The same teams repeat across seasons, so rows are not fully independent. Goals per shot is calculated
+    from shots.
+- id: IQ3
+  section: Attack
+  type: correlation
+  table: team_season
+  text: Is goals-per-shot stable from one season to the next?
+  x: prev_goals_per_shot
+  y: goals_per_shot
+  caveat: The same teams repeat across seasons, so rows are not fully independent.
+- id: AQ1
+  section: Attack
+  type: ranking
+  table: team_season
+  text: Which teams convert shots into goals best?
+  id_column: team_id
+  name: team_name
+  value: goals_for
+  per: shots
+  caveat: Totals cover only the seasons each team played.
+- id: AQ2
+  section: Attack
+  type: ranking
+  table: player_season
+  text: Who has the most goals and assists?
+  id_column: player_id
+  name: player
+  value: goals_plus_assists
+  min_column: minutes
+  min_value: 900
+- id: AQ3
+  section: Attack
+  type: summary
+  table: team_season
+  text: What share of team goals does the top scorer provide (%)?
+  group: season
+  value: top_scorer_share_pct
+- id: DQ2
+  section: Defence
+  type: correlation
+  table: team_season
+  text: Are fewer opponent shots linked to fewer goals conceded?
+  x: opp_shots
+  y: goals_against
+  caveat: The same teams repeat across seasons, so rows are not fully independent. A link does not prove
+    cause.
+- id: DQ3
+  section: Defence
+  type: ranking
+  table: keepers
+  text: Which goalkeepers save the most shots on target?
+  id_column: player_id
+  name: player
+  value: saves
+  per: shots_on_target_against
+  min_column: minutes
+  min_value: 2700
+- id: PQ3
+  section: Players
+  type: correlation
+  table: player_season
+  text: Is more playing time linked to more goals and assists?
+  x: minutes
+  y: goals_plus_assists
+  caveat: Players repeat across seasons; position affects output.
+- id: PQ4
+  section: Players
+  type: correlation
+  table: player_season
+  text: Is age linked to playing time?
+  x: age
+  y: minutes
+  caveat: Only measures a straight-line trend; an age curve would be missed.
+- id: SQ1
+  section: Matches and statistics
+  type: paired
+  table: matches
+  text: Do home sides score more than away sides?
+  x: ft_home_goals
+  y: ft_away_goals
+- id: SQ2
+  section: Matches and statistics
+  type: poisson_fit
+  table: matches
+  text: Do match goals follow a Poisson distribution?
+  value: total_goals
+- id: SQ3
+  section: Matches and statistics
+  type: association
+  table: matches
+  text: Is the half-time result linked to the final result?
+  x: ht_result
+  y: ft_result
+- id: XQ2
+  section: Matches and statistics
+  type: summary
+  table: matches
+  text: How often did the result change after half-time (%)?
+  group: season
+  value: result_changed_pct
+- id: IQ8
+  section: Matches and statistics
+  type: summary
+  table: matches
+  text: What share of goals came in the second half (%, per match)?
+  group: season
+  value: second_half_goals_pct
+- id: SQ7
+  section: Matches and statistics
+  type: kruskal
+  table: matches
+  text: Do yellow cards differ between referees?
+  group: referee_name
+  value: total_yellows
+  min_group_size: 20
+  caveat: 'Referees are not assigned randomly: a difference is not bias.'
+- id: XQ1
+  section: Matches and statistics
+  type: kruskal
+  table: matches
+  text: Do fouls differ between referees?
+  group: referee_name
+  value: total_fouls
+  min_group_size: 20
+  caveat: 'Referees are not assigned randomly: a difference is not bias.'

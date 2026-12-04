@@ -52,7 +52,8 @@ MATCH_NATURAL_KEY = ["season", "date", "home_team", "away_team"]
 
 MATCH_MEASURES = [
     "time",
-    "ft_home_goals", "ft_away_goals", "ft_result",
+    "ft_home_goals", "ft_away_goals",
+    "ft_result", "ht_result",
     "ht_home_goals", "ht_away_goals",
     "home_shots", "away_shots",
     "home_shots_on_target", "away_shots_on_target",

@@ -1,0 +1,644 @@
+[
+  {
+    "id": "LQ1",
+    "question": "What is the average number of goals per match each season?",
+    "test": "Descriptive summary",
+    "table": [
+      {
+        "season": "2021-2022",
+        "count": 380,
+        "mean": 2.82,
+        "median": 3.0,
+        "std": 1.63
+      },
+      {
+        "season": "2022-2023",
+        "count": 380,
+        "mean": 2.85,
+        "median": 3.0,
+        "std": 1.79
+      },
+      {
+        "season": "2023-2024",
+        "count": 380,
+        "mean": 3.28,
+        "median": 3.0,
+        "std": 1.66
+      },
+      {
+        "season": "2024-2025",
+        "count": 380,
+        "mean": 2.93,
+        "median": 3.0,
+        "std": 1.62
+      },
+      {
+        "season": "2025-2026",
+        "count": 380,
+        "mean": 2.75,
+        "median": 3.0,
+        "std": 1.57
+      }
+    ]
+  },
+  {
+    "id": "LQ1b",
+    "question": "Do goals per match differ between seasons?",
+    "test": "Kruskal-Wallis",
+    "p": 6.277965966532161e-05,
+    "effect_name": "epsilon²",
+    "effect": 0.012912778212515408,
+    "strength": "small",
+    "n": 1900,
+    "details": {},
+    "warnings": [],
+    "p_adj": 0.00031389829832660805
+  },
+  {
+    "id": "LQ3",
+    "question": "What percentage of matches did the home side win each season?",
+    "test": "Descriptive summary",
+    "table": [
+      {
+        "season": "2021-2022",
+        "count": 380,
+        "mean": 42.89,
+        "median": 0.0,
+        "std": 49.56
+      },
+      {
+        "season": "2022-2023",
+        "count": 380,
+        "mean": 48.42,
+        "median": 0.0,
+        "std": 50.04
+      },
+      {
+        "season": "2023-2024",
+        "count": 380,
+        "mean": 46.05,
+        "median": 0.0,
+        "std": 49.91
+      },
+      {
+        "season": "2024-2025",
+        "count": 380,
+        "mean": 40.79,
+        "median": 0.0,
+        "std": 49.21
+      },
+      {
+        "season": "2025-2026",
+        "count": 380,
+        "mean": 42.63,
+        "median": 0.0,
+        "std": 49.52
+      }
+    ]
+  },
+  {
+    "id": "SQ1b",
+    "question": "Does the spread of match results differ between seasons?",
+    "test": "Chi-square",
+    "p": 0.30986892731399346,
+    "effect_name": "Cramér's V",
+    "effect": 0.04972991544650826,
+    "strength": "negligible",
+    "n": 1900,
+    "details": {},
+    "warnings": [],
+    "p_adj": 0.6197378546279869
+  },
+  {
+    "id": "IQ2",
+    "question": "Is a team's rank related to its rank the season before?",
+    "test": "Pearson correlation",
+    "p": 3.166886485119019e-08,
+    "effect_name": "r",
+    "effect": 0.6108669163611604,
+    "strength": "large",
+    "n": 68,
+    "details": {
+      "direction": "positive"
+    },
+    "warnings": [],
+    "p_adj": 2.2168205395833135e-07
+  },
+  {
+    "id": "TQ1",
+    "question": "Is scoring more goals linked to more points?",
+    "test": "Pearson correlation",
+    "p": 1.25099055737752e-34,
+    "effect_name": "r",
+    "effect": 0.8868451968303124,
+    "strength": "large",
+    "n": 100,
+    "details": {
+      "direction": "positive"
+    },
+    "warnings": [],
+    "p_adj": 1.626287724590776e-33
+  },
+  {
+    "id": "DQ4",
+    "question": "Is conceding fewer goals linked to more points?",
+    "test": "Pearson correlation",
+    "p": 2.5542648690883974e-28,
+    "effect_name": "r",
+    "effect": -0.8444401165942591,
+    "strength": "large",
+    "n": 100,
+    "details": {
+      "direction": "negative"
+    },
+    "warnings": [],
+    "p_adj": 3.065117842906077e-27
+  },
+  {
+    "id": "TQ2",
+    "question": "Is higher possession linked to better results?",
+    "test": "Pearson correlation",
+    "p": 6.974789777105169e-19,
+    "effect_name": "r",
+    "effect": 0.7443663872841875,
+    "strength": "large",
+    "n": 100,
+    "details": {
+      "direction": "positive"
+    },
+    "warnings": [],
+    "p_adj": 6.974789777105169e-18
+  },
+  {
+    "id": "XQ5",
+    "question": "Do points move with goal difference?",
+    "test": "Pearson correlation",
+    "p": 1.1226473464079085e-57,
+    "effect_name": "r",
+    "effect": 0.9631166595188794,
+    "strength": "large",
+    "n": 100,
+    "details": {
+      "direction": "positive"
+    },
+    "warnings": [],
+    "p_adj": 1.6839710196118628e-56
+  },
+  {
+    "id": "TQ3",
+    "question": "Do teams that shoot more score more per shot?",
+    "test": "Pearson correlation",
+    "p": 6.441053121487928e-05,
+    "effect_name": "r",
+    "effect": 0.3886616744418049,
+    "strength": "medium",
+    "n": 100,
+    "details": {
+      "direction": "positive"
+    },
+    "warnings": [],
+    "p_adj": 0.00031389829832660805
+  },
+  {
+    "id": "IQ3",
+    "question": "Is goals-per-shot stable from one season to the next?",
+    "test": "Pearson correlation",
+    "p": 0.052344747906722194,
+    "effect_name": "r",
+    "effect": 0.23633119403101582,
+    "strength": "small",
+    "n": 68,
+    "details": {
+      "direction": "positive"
+    },
+    "warnings": [],
+    "p_adj": 0.15703424372016658
+  },
+  {
+    "id": "AQ1",
+    "question": "Which teams convert shots into goals best?",
+    "test": "Ranking",
+    "table": [
+      {
+        "name": "Manchester City",
+        "goals_for": 438,
+        "shots": 3175,
+        "ratio": 0.138
+      },
+      {
+        "name": "Brentford",
+        "goals_for": 283,
+        "shots": 2145,
+        "ratio": 0.132
+      },
+      {
+        "name": "Arsenal",
+        "goals_for": 380,
+        "shots": 2913,
+        "ratio": 0.13
+      },
+      {
+        "name": "Tottenham",
+        "goals_for": 325,
+        "shots": 2508,
+        "ratio": 0.13
+      },
+      {
+        "name": "Aston Villa",
+        "goals_for": 293,
+        "shots": 2360,
+        "ratio": 0.124
+      },
+      {
+        "name": "Leicester City",
+        "goals_for": 146,
+        "shots": 1177,
+        "ratio": 0.124
+      },
+      {
+        "name": "Newcastle",
+        "goals_for": 318,
+        "shots": 2564,
+        "ratio": 0.124
+      },
+      {
+        "name": "Luton Town",
+        "goals_for": 52,
+        "shots": 427,
+        "ratio": 0.122
+      },
+      {
+        "name": "Liverpool",
+        "goals_for": 404,
+        "shots": 3330,
+        "ratio": 0.121
+      },
+      {
+        "name": "Chelsea",
+        "goals_for": 313,
+        "shots": 2700,
+        "ratio": 0.116
+      }
+    ],
+    "score": "ratio"
+  },
+  {
+    "id": "AQ2",
+    "question": "Who has the most goals and assists?",
+    "test": "Ranking",
+    "table": [
+      {
+        "name": "Mohamed Salah",
+        "goals_plus_assists": 156
+      },
+      {
+        "name": "Erling Haaland",
+        "goals_plus_assists": 136
+      },
+      {
+        "name": "Ollie Watkins",
+        "goals_plus_assists": 109
+      },
+      {
+        "name": "Bruno Fernandes",
+        "goals_plus_assists": 98
+      },
+      {
+        "name": "Jarrod Bowen",
+        "goals_plus_assists": 96
+      },
+      {
+        "name": "Bukayo Saka",
+        "goals_plus_assists": 96
+      },
+      {
+        "name": "Son Heung-min",
+        "goals_plus_assists": 89
+      },
+      {
+        "name": "Bryan Mbeumo",
+        "goals_plus_assists": 84
+      },
+      {
+        "name": "Phil Foden",
+        "goals_plus_assists": 79
+      },
+      {
+        "name": "Leandro Trossard",
+        "goals_plus_assists": 71
+      }
+    ],
+    "score": "goals_plus_assists"
+  },
+  {
+    "id": "AQ3",
+    "question": "What share of team goals does the top scorer provide (%)?",
+    "test": "Descriptive summary",
+    "table": [
+      {
+        "season": "2021-2022",
+        "count": 20,
+        "mean": 24.24,
+        "median": 23.72,
+        "std": 7.69
+      },
+      {
+        "season": "2022-2023",
+        "count": 20,
+        "mean": 25.15,
+        "median": 25.39,
+        "std": 7.49
+      },
+      {
+        "season": "2023-2024",
+        "count": 20,
+        "mean": 22.63,
+        "median": 22.2,
+        "std": 5.49
+      },
+      {
+        "season": "2024-2025",
+        "count": 20,
+        "mean": 25.06,
+        "median": 27.36,
+        "std": 6.84
+      },
+      {
+        "season": "2025-2026",
+        "count": 20,
+        "mean": 23.79,
+        "median": 22.67,
+        "std": 7.17
+      }
+    ]
+  },
+  {
+    "id": "DQ2",
+    "question": "Are fewer opponent shots linked to fewer goals conceded?",
+    "test": "Pearson correlation",
+    "p": 3.2205685434172067e-24,
+    "effect_name": "r",
+    "effect": 0.807719395108202,
+    "strength": "large",
+    "n": 100,
+    "details": {
+      "direction": "positive"
+    },
+    "warnings": [],
+    "p_adj": 3.542625397758927e-23
+  },
+  {
+    "id": "DQ3",
+    "question": "Which goalkeepers save the most shots on target?",
+    "test": "Ranking",
+    "table": [
+      {
+        "name": "Kepa Arrizabalaga",
+        "saves": 201,
+        "shots_on_target_against": 276,
+        "ratio": 0.728
+      },
+      {
+        "name": "David Raya",
+        "saves": 422,
+        "shots_on_target_against": 580,
+        "ratio": 0.728
+      },
+      {
+        "name": "André Onana",
+        "saves": 236,
+        "shots_on_target_against": 329,
+        "ratio": 0.717
+      },
+      {
+        "name": "Vicente Guaita",
+        "saves": 167,
+        "shots_on_target_against": 233,
+        "ratio": 0.717
+      },
+      {
+        "name": "Nick Pope",
+        "saves": 424,
+        "shots_on_target_against": 592,
+        "ratio": 0.716
+      },
+      {
+        "name": "Alisson",
+        "saves": 392,
+        "shots_on_target_against": 551,
+        "ratio": 0.711
+      },
+      {
+        "name": "Gianluigi Donnarumma",
+        "saves": 75,
+        "shots_on_target_against": 106,
+        "ratio": 0.708
+      },
+      {
+        "name": "Robin Roefs",
+        "saves": 108,
+        "shots_on_target_against": 154,
+        "ratio": 0.701
+      },
+      {
+        "name": "David de Gea",
+        "saves": 223,
+        "shots_on_target_against": 318,
+        "ratio": 0.701
+      },
+      {
+        "name": "Neto",
+        "saves": 223,
+        "shots_on_target_against": 319,
+        "ratio": 0.699
+      }
+    ],
+    "score": "ratio"
+  },
+  {
+    "id": "PQ3",
+    "question": "Is more playing time linked to more goals and assists?",
+    "test": "Spearman correlation",
+    "p": 1.440253872674357e-282,
+    "effect_name": "r",
+    "effect": 0.6113097141966979,
+    "strength": "large",
+    "n": 2760,
+    "details": {
+      "direction": "positive"
+    },
+    "warnings": [],
+    "p_adj": 2.448431583546407e-281
+  },
+  {
+    "id": "PQ4",
+    "question": "Is age linked to playing time?",
+    "test": "Pearson correlation",
+    "p": 3.0186974346712694e-37,
+    "effect_name": "r",
+    "effect": 0.23935493279786912,
+    "strength": "small",
+    "n": 2759,
+    "details": {
+      "direction": "positive"
+    },
+    "warnings": [],
+    "p_adj": 4.226176408539777e-36
+  },
+  {
+    "id": "SQ1",
+    "question": "Do home sides score more than away sides?",
+    "test": "Wilcoxon signed-rank",
+    "p": 5.229673871499541e-10,
+    "effect_name": "rank-biserial r",
+    "effect": 0.18541437858267354,
+    "strength": "small",
+    "n": 1900,
+    "details": {
+      "means": {
+        "ft_home_goals": 1.5973684210526315,
+        "ft_away_goals": 1.3294736842105264
+      }
+    },
+    "warnings": [],
+    "p_adj": 4.183739097199633e-09
+  },
+  {
+    "id": "SQ2",
+    "question": "Do match goals follow a Poisson distribution?",
+    "test": "Poisson goodness-of-fit",
+    "p": 0.5883131625204568,
+    "effect_name": "Cohen's w",
+    "effect": 0.04433126166192139,
+    "strength": "negligible",
+    "n": 1900,
+    "details": {
+      "mean_goals": 2.926842105263158
+    },
+    "warnings": [],
+    "p_adj": 0.6197378546279869
+  },
+  {
+    "id": "SQ3",
+    "question": "Is the half-time result linked to the final result?",
+    "test": "Chi-square",
+    "p": 2.167457484359746e-145,
+    "effect_name": "Cramér's V",
+    "effect": 0.4223555645068245,
+    "strength": "medium",
+    "n": 1900,
+    "details": {},
+    "warnings": [],
+    "p_adj": 3.4679319749755935e-144
+  },
+  {
+    "id": "XQ2",
+    "question": "How often did the result change after half-time (%)?",
+    "test": "Descriptive summary",
+    "table": [
+      {
+        "season": "2021-2022",
+        "count": 380,
+        "mean": 40.79,
+        "median": 0.0,
+        "std": 49.21
+      },
+      {
+        "season": "2022-2023",
+        "count": 380,
+        "mean": 39.74,
+        "median": 0.0,
+        "std": 49.0
+      },
+      {
+        "season": "2023-2024",
+        "count": 380,
+        "mean": 45.53,
+        "median": 0.0,
+        "std": 49.87
+      },
+      {
+        "season": "2024-2025",
+        "count": 380,
+        "mean": 43.95,
+        "median": 0.0,
+        "std": 49.7
+      },
+      {
+        "season": "2025-2026",
+        "count": 380,
+        "mean": 38.16,
+        "median": 0.0,
+        "std": 48.64
+      }
+    ]
+  },
+  {
+    "id": "IQ8",
+    "question": "What share of goals came in the second half (%, per match)?",
+    "test": "Descriptive summary",
+    "table": [
+      {
+        "season": "2021-2022",
+        "count": 358,
+        "mean": 55.93,
+        "median": 50.0,
+        "std": 32.71
+      },
+      {
+        "season": "2022-2023",
+        "count": 357,
+        "mean": 52.65,
+        "median": 50.0,
+        "std": 33.4
+      },
+      {
+        "season": "2023-2024",
+        "count": 369,
+        "mean": 59.09,
+        "median": 60.0,
+        "std": 29.81
+      },
+      {
+        "season": "2024-2025",
+        "count": 364,
+        "mean": 54.88,
+        "median": 50.0,
+        "std": 31.49
+      },
+      {
+        "season": "2025-2026",
+        "count": 353,
+        "mean": 55.97,
+        "median": 50.0,
+        "std": 32.57
+      }
+    ]
+  },
+  {
+    "id": "SQ7",
+    "question": "Do yellow cards differ between referees?",
+    "test": "Kruskal-Wallis",
+    "p": 2.725487354700886e-05,
+    "effect_name": "epsilon²",
+    "effect": 0.0342410726838475,
+    "strength": "small",
+    "n": 1829,
+    "details": {},
+    "warnings": [],
+    "p_adj": 0.00016352924128205316
+  },
+  {
+    "id": "XQ1",
+    "question": "Do fouls differ between referees?",
+    "test": "Kruskal-Wallis",
+    "p": 1.0517955542186973e-13,
+    "effect_name": "epsilon²",
+    "effect": 0.06244935481539475,
+    "strength": "medium",
+    "n": 1829,
+    "details": {},
+    "warnings": [],
+    "p_adj": 9.466159987968276e-13
+  }
+]
