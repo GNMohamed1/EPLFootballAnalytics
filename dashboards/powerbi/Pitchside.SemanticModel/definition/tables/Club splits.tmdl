@@ -1,0 +1,96 @@
+table 'Club splits'
+	lineageTag: 9586ad8e-3f25-4bca-aa21-2bdc4323483c
+
+	measure 'Home PPM' = DIVIDE(CALCULATE(SUM('Club splits'[points]), 'Club splits'[Venue] = "Home"), CALCULATE(SUM('Club splits'[matches_played]), 'Club splits'[Venue] = "Home"))
+		formatString: 0.00
+		displayFolder: Team Performance
+		lineageTag: 056bf0eb-1c2b-49f6-8e1c-23bad620b705
+
+	measure 'Away PPM' = DIVIDE(CALCULATE(SUM('Club splits'[points]), 'Club splits'[Venue] = "Away"), CALCULATE(SUM('Club splits'[matches_played]), 'Club splits'[Venue] = "Away"))
+		formatString: 0.00
+		displayFolder: Team Performance
+		lineageTag: c21b3810-b4e4-4d46-8a9c-695b169793aa
+
+	/// Home points per match minus away points per match.
+	measure 'Home advantage' = [Home PPM] - [Away PPM]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Team Performance
+		lineageTag: 8cb0c288-de5a-45a0-adf9-b79690baa550
+
+	column season_id
+		dataType: int64
+		isHidden
+		lineageTag: bfc9e0ba-795a-43d2-ab24-457a3ba3cff4
+		summarizeBy: none
+		sourceColumn: season_id
+
+	column team_id
+		dataType: int64
+		isHidden
+		lineageTag: f21ba600-c68d-4843-8421-41a827a151ec
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column matches_played
+		dataType: int64
+		lineageTag: dd7c2c9f-aebd-4d89-9bac-606b74d4348c
+		summarizeBy: none
+		sourceColumn: matches_played
+
+	column won
+		dataType: int64
+		lineageTag: 20b199cc-0f7e-47eb-86f8-93ae5241434b
+		summarizeBy: none
+		sourceColumn: won
+
+	column drawn
+		dataType: int64
+		lineageTag: 674f1202-1e6e-45bf-aa10-77042d741693
+		summarizeBy: none
+		sourceColumn: drawn
+
+	column lost
+		dataType: int64
+		lineageTag: 89685b54-cc5d-4c5e-8236-aee78baab521
+		summarizeBy: none
+		sourceColumn: lost
+
+	column goals_for
+		dataType: int64
+		lineageTag: 4f7db67e-32ce-4b00-ba34-e3a86cb45b07
+		summarizeBy: none
+		sourceColumn: goals_for
+
+	column goals_against
+		dataType: int64
+		lineageTag: 8332ba1f-715a-47ae-8d1c-5bc4fbbfbc97
+		summarizeBy: none
+		sourceColumn: goals_against
+
+	column goal_diff
+		dataType: int64
+		lineageTag: 366d8d57-3a86-42d2-82e8-af1cd263369b
+		summarizeBy: none
+		sourceColumn: goal_diff
+
+	column points
+		dataType: int64
+		lineageTag: 27ff3fad-d0b9-49bc-abd0-d1c84ddcef40
+		summarizeBy: none
+		sourceColumn: points
+
+	column Venue
+		dataType: string
+		lineageTag: 8ae42ab8-ce41-421e-8704-a0493d4ad38d
+		summarizeBy: none
+		sourceColumn: Venue
+
+	partition 'Club splits' = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"season_id", "team_id", "matches_played", "won", "drawn", "lost", "goals_for", "goals_against", "goal_diff", "points", "Venue"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"season_id", Int64.Type}, {"team_id", Int64.Type}, {"matches_played", Int64.Type}, {"won", Int64.Type}, {"drawn", Int64.Type}, {"lost", Int64.Type}, {"goals_for", Int64.Type}, {"goals_against", Int64.Type}, {"goal_diff", Int64.Type}, {"points", Int64.Type}, {"Venue", type text}}, "en-US")
+				in Typed
+

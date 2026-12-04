@@ -1,0 +1,16 @@
+PITCHSIDE PREMIER LEAGUE
+Power BI project
+
+1. Extract the ZIP. Keep the two project folders beside Pitchside.pbip.
+2. Open Pitchside.pbip in an up-to-date Power BI Desktop.
+3. Choose Home > Refresh to load the embedded project snapshot on the first open.
+4. Save the project. To make a single-file copy, use File > Save As and choose Power BI Desktop file (*.pbix).
+
+Introduction is the opening page. Its buttons open Overview, Clubs (Teams), Players, and Insights & form (Summary). Use the report navigator to return to Introduction or open Goalkeepers and Matches. Each page has its own filters. Select one season for a traditional league table. Select multiple clubs to compare their home and away performance. Click any table heading to sort.
+
+The embedded snapshot comes from the supplied PremierLeague_Tableau CSV files and covers the 2021–22 through 2025–26 seasons. Refresh reloads this embedded snapshot. It requires no external CSV paths or credentials. The Tableau workbook supplied the reference for the report's subject areas.
+
+Reconciliation totals after refresh
+- Matches: 1,900
+- Goals: 5,561
+- Standings: 100 club-season rows

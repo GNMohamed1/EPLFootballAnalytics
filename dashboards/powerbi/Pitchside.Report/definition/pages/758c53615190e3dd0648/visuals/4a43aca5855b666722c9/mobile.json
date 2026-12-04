@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.0.0/schema.json",
+  "position": {
+    "x": 12,
+    "y": 537,
+    "width": 296,
+    "height": 192,
+    "z": 10,
+    "tabOrder": 10
+  },
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": "PROJECT TEAM",
+                  "textStyle": {
+                    "fontFamily": "Segoe UI Semibold",
+                    "fontSize": "15px",
+                    "color": "#047857"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "Abdelmasih Magdy",
+                  "textStyle": {
+                    "fontFamily": "Segoe UI",
+                    "fontSize": "20px",
+                    "color": "#0F172A"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "Mohamed Ahmed",
+                  "textStyle": {
+                    "fontFamily": "Segoe UI",
+                    "fontSize": "20px",
+                    "color": "#0F172A"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "Nabil Sadek",
+                  "textStyle": {
+                    "fontFamily": "Segoe UI",
+                    "fontSize": "20px",
+                    "color": "#0F172A"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "Ali Ahmed",
+                  "textStyle": {
+                    "fontFamily": "Segoe UI",
+                    "fontSize": "20px",
+                    "color": "#0F172A"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

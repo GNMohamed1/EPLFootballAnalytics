@@ -1,0 +1,25 @@
+table Seasons
+	lineageTag: 6ed6fb26-4f4f-40ae-9529-7723b6ee68f0
+
+	column season_id
+		dataType: int64
+		isHidden
+		lineageTag: d29fb0b8-2d59-48af-b307-9f86197e6fed
+		summarizeBy: none
+		sourceColumn: season_id
+
+	column Season
+		dataType: string
+		lineageTag: dc32a655-aec2-4b58-81c1-788279057f3a
+		summarizeBy: none
+		sourceColumn: Season
+
+	partition Seasons = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("JchBEQAgCATALrx5yAGWYehiBxuaxAH2uRHChAV552IBlBzowYzWaI/OWI312IzXeI/PbMr8", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"season_id", "Season"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"season_id", Int64.Type}, {"Season", type text}}, "en-US")
+				in Typed
+

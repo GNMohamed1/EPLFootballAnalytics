@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Pitchside Premier League"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "436b994e-f8cc-4a72-99da-f5a17ed7768d"
+  }
+}

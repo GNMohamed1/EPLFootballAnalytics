@@ -1,0 +1,103 @@
+table 'Club play'
+	lineageTag: 88a8f5fa-52dc-4c6d-8fd6-93fdca6857f3
+
+	measure 'Shot accuracy' = DIVIDE(SUM('Club play'[shots_on_target]), SUM('Club play'[shots]))
+		formatString: 0.0%
+		displayFolder: Team Performance
+		lineageTag: 3d3eb71f-2ae4-4835-a03c-2870c504d909
+
+	/// Non-penalty goals divided by reported shots.
+	measure 'Non-penalty goals per shot' = DIVIDE(SUM('Club play'[non_pen_goals]), SUM('Club play'[shots]))
+		formatString: 0.0%
+		displayFolder: Team Performance
+		lineageTag: e00b18d8-ca7f-4de8-9358-4c80278f6e36
+
+	column season_id
+		dataType: int64
+		isHidden
+		lineageTag: 8fefae0d-072e-479b-a885-2f3285ba8f71
+		summarizeBy: none
+		sourceColumn: season_id
+
+	column team_id
+		dataType: int64
+		isHidden
+		lineageTag: 5c30982d-7055-429d-afa6-e5abea19d77e
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column goals
+		dataType: int64
+		lineageTag: 714f6cf7-a53c-4e0b-9f88-9a8e34bef505
+		summarizeBy: none
+		sourceColumn: goals
+
+	column assists
+		dataType: int64
+		lineageTag: 86bc2e2d-6eaa-4064-bb0f-fb1d5cb9c2d2
+		summarizeBy: none
+		sourceColumn: assists
+
+	column shots
+		dataType: int64
+		lineageTag: 8a2a9cae-4748-43d3-adda-eb71b9fe9c41
+		summarizeBy: none
+		sourceColumn: shots
+
+	column shots_on_target
+		dataType: int64
+		lineageTag: 77d9a41e-5952-48cb-92e3-b1a27869510a
+		summarizeBy: none
+		sourceColumn: shots_on_target
+
+	column non_pen_goals
+		dataType: int64
+		lineageTag: d255b883-87e9-484a-87b8-81c6dd15968e
+		summarizeBy: none
+		sourceColumn: non_pen_goals
+
+	column fouls_committed
+		dataType: int64
+		lineageTag: 965f2af1-b658-4c72-9d4a-2e0763e2b9ff
+		summarizeBy: none
+		sourceColumn: fouls_committed
+
+	column tackles_won
+		dataType: int64
+		lineageTag: a11bb2df-ec09-4140-8d53-1b92cb5fd796
+		summarizeBy: none
+		sourceColumn: tackles_won
+
+	column interceptions
+		dataType: int64
+		lineageTag: 0ff7806e-e080-4b60-88cb-88494023d210
+		summarizeBy: none
+		sourceColumn: interceptions
+
+	column crosses
+		dataType: int64
+		lineageTag: 11030e08-ef65-45ec-8753-bb1a31beafe1
+		summarizeBy: none
+		sourceColumn: crosses
+
+	column possession
+		dataType: double
+		lineageTag: 48622b8b-582a-42f9-9e5c-86c5d36f3e85
+		summarizeBy: none
+		sourceColumn: possession
+
+	column avg_age
+		dataType: double
+		lineageTag: cd27bbc3-b6fe-4c55-b527-8e47429e9af6
+		summarizeBy: none
+		sourceColumn: avg_age
+
+	partition 'Club play' = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"season_id", "team_id", "goals", "assists", "shots", "shots_on_target", "non_pen_goals", "fouls_committed", "tackles_won", "interceptions", "crosses", "possession", "avg_age"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"season_id", Int64.Type}, {"team_id", Int64.Type}, {"goals", Int64.Type}, {"assists", Int64.Type}, {"shots", Int64.Type}, {"shots_on_target", Int64.Type}, {"non_pen_goals", Int64.Type}, {"fouls_committed", Int64.Type}, {"tackles_won", Int64.Type}, {"interceptions", Int64.Type}, {"crosses", Int64.Type}, {"possession", type number}, {"avg_age", type number}}, "en-US")
+				in Typed
+

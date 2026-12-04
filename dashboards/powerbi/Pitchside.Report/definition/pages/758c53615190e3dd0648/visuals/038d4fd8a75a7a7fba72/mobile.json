@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.0.0/schema.json",
+  "position": {
+    "x": 12,
+    "y": 210,
+    "width": 296,
+    "height": 75,
+    "z": 8,
+    "tabOrder": 8
+  },
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": "Interactive Performance Dashboard — Overview, Teams, Players & Summary",
+                  "textStyle": {
+                    "fontFamily": "Segoe UI",
+                    "fontSize": "18px",
+                    "color": "#475569"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

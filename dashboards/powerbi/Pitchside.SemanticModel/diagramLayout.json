@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 11,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 271.85954024833825,
+            "y": 0
+          },
+          "nodeIndex": "Club keepers",
+          "nodeLineageTag": "2331e489-9056-4d2c-8d82-5f6190918a99",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 281.01811923931712,
+            "y": 406.41584203981074
+          },
+          "nodeIndex": "Club play",
+          "nodeLineageTag": "88a8f5fa-52dc-4c6d-8fd6-93fdca6857f3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1432.4380828518047,
+            "y": 818.33349817167266
+          },
+          "nodeIndex": "Club splits",
+          "nodeLineageTag": "9586ad8e-3f25-4bca-aa21-2bdc4323483c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1067.254404687392,
+            "y": 1081
+          },
+          "nodeIndex": "Clubs",
+          "nodeLineageTag": "42ba59de-0dd5-4fd0-af66-e566eb4706fc",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1467.141045296707,
+            "y": 412.64731111473418
+          },
+          "nodeIndex": "Keeper seasons",
+          "nodeLineageTag": "06a489a5-7d23-4e9b-a31c-5ab75b3b4700",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 760.1833354845694
+          },
+          "nodeIndex": "Matches",
+          "nodeLineageTag": "1bd6270d-b3a2-4447-b16c-e04be16befc4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1364.4636809027138,
+            "y": 0
+          },
+          "nodeIndex": "Player seasons",
+          "nodeLineageTag": "16e1abcb-61a1-4ba2-910a-5f2c36009f2c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1689.1686139953526,
+            "y": 63.386683544710081
+          },
+          "nodeIndex": "Players",
+          "nodeLineageTag": "e5dae03a-b792-40a9-b65b-439943b537d1",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 401.29480091626635,
+            "y": 1037.5781652698543
+          },
+          "nodeIndex": "Referees",
+          "nodeLineageTag": "0a217b3a-61c1-45ce-8ec9-ae82428dc515",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 857.01943597476566,
+            "y": 0
+          },
+          "nodeIndex": "Seasons",
+          "nodeLineageTag": "6ed6fb26-4f4f-40ae-9529-7723b6ee68f0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 719.41680253715015,
+            "y": 861.10368778577913
+          },
+          "nodeIndex": "Standings",
+          "nodeLineageTag": "d9276239-5e33-4966-a67f-e34ac1c0bed4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1923.1686139953526,
+            "y": 454.5
+          },
+          "nodeIndex": "Team matches",
+          "nodeLineageTag": "156db4a4-16df-4e64-bbce-ac21bbcc0c33",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

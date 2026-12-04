@@ -1,0 +1,25 @@
+table Clubs
+	lineageTag: 42ba59de-0dd5-4fd0-af66-e566eb4706fc
+
+	column team_id
+		dataType: int64
+		isHidden
+		lineageTag: 0c0e04bf-41e9-42e2-aed5-27908440a87e
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column Club
+		dataType: string
+		lineageTag: e35d0e82-d74a-4eb3-b338-d1520921ebe3
+		summarizeBy: none
+		sourceColumn: Club
+
+	partition Clubs = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("XVDLbsIwEPyVaM97wCa8jhBRtRJFlYByQBysZIMtGRvZGxB/X9kE1PY4szuzM3s4CIR5iOSUhSMeJMI8snfFt7FWJWaIsPBdcHT2HevElAiLQI5bH5qERwmbk2bvEhwjLLrgLN0TmiBUmmykbDZFqMI9srLFl7KqpkTOEJZXCr1cDBDeOqvVOSOB8HGJN1PrYutvjw2JsCJqYrFzhilnEMPEmZoiUygqw/m4KBFW5krh4n2uJ0YIqy71e5mNET6Vq/U/5eQPvePHlSnCmm61imxzdDFDWPuQ4z2lcpA4ZuNOfQkpEDaa2taQbX6FlhJhk76qzpe+vRwibDrXULDKPZZKhK1nJvd0GyHs1ev7coywp8jFez+eIOy9vVKE4/EH", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"team_id", "Club"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"team_id", Int64.Type}, {"Club", type text}}, "en-US")
+				in Typed
+

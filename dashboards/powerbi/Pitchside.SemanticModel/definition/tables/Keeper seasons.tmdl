@@ -1,0 +1,165 @@
+table 'Keeper seasons'
+	lineageTag: 06a489a5-7d23-4e9b-a31c-5ab75b3b4700
+
+	/// Saves divided by minutes played, scaled to 90 minutes.
+	measure 'Saves per 90' = DIVIDE(90 * [Total Saves], [Keeper minutes])
+		formatString: 0.00
+		displayFolder: Performance comparisons
+		lineageTag: dc4a631a-b248-405e-abc1-e99747f5a549
+
+	measure 'Keeper minutes' = SUM('Keeper seasons'[minutes])
+		formatString: #,0
+		displayFolder: Goalkeeper Performance
+		lineageTag: 6c25115c-22d5-4f80-bcd6-8f3242fd380b
+
+	measure 'Total Saves' = SUM('Keeper seasons'[saves])
+		formatString: #,0
+		displayFolder: Goalkeeper Performance
+		lineageTag: 1edcd2af-4412-406d-9c02-11c26926745a
+
+	measure 'Shots on target faced' = SUM('Keeper seasons'[shots_on_target_against])
+		formatString: #,0
+		displayFolder: Goalkeeper Performance
+		lineageTag: 7d0705ce-2a59-4b41-81c6-de84381782b1
+
+	measure 'Keeper goals conceded' = SUM('Keeper seasons'[goals_against])
+		formatString: #,0
+		displayFolder: Goalkeeper Performance
+		lineageTag: 1b85ee51-6a1b-4180-8ad0-35ff8ba36eb0
+
+	measure 'Clean sheets' = SUM('Keeper seasons'[clean_sheets])
+		formatString: #,0
+		displayFolder: Goalkeeper Performance
+		lineageTag: e2ddb0e1-2b33-4424-ba32-7e0152a09667
+
+	measure 'Keeper appearances' = SUM('Keeper seasons'[matches_played])
+		formatString: #,0
+		displayFolder: Goalkeeper Performance
+		lineageTag: 5f449d4f-6cd4-4a8c-bde4-b8353fe3f4d9
+
+	measure 'Penalties saved' = SUM('Keeper seasons'[pk_saved])
+		formatString: #,0
+		displayFolder: Goalkeeper Performance
+		lineageTag: 35e3e1ae-6cd2-4014-a21f-3813d62b9e61
+
+	measure 'Penalties faced' = SUM('Keeper seasons'[pk_attempts_faced])
+		formatString: #,0
+		displayFolder: Goalkeeper Performance
+		lineageTag: b4454ed6-12f0-4b45-8bab-43ea8a8f213f
+
+	/// Total saves divided by total shots on target faced. The rate is weighted by shots faced.
+	measure 'Save rate' = DIVIDE([Total Saves], [Shots on target faced])
+		formatString: 0.0%
+		displayFolder: Goalkeeper Performance
+		lineageTag: d0149e46-c5a8-4c5f-a896-6f48294e9823
+
+	measure 'Clean sheet rate' = DIVIDE([Clean sheets], [Keeper appearances])
+		formatString: 0.0%
+		displayFolder: Goalkeeper Performance
+		lineageTag: 6fa9277a-3c95-4d99-8dd1-6b4263fadda2
+
+	/// Requires 1,800 minutes in the current filter selection.
+	measure 'Qualified save rate' = IF([Keeper minutes] >= 1800, [Save rate])
+		formatString: 0.0%
+		displayFolder: Goalkeeper Performance
+		lineageTag: 08747820-5b61-40c6-9581-46773b05fc7e
+
+	measure 'Qualified keepers' = COUNTROWS(FILTER(VALUES(Players[player_id]), [Keeper minutes] >= 1800))
+		formatString: #,0
+		displayFolder: Goalkeeper Performance
+		lineageTag: 21132b4d-1a0b-4c62-ba37-7a4d4f5cf2c7
+
+	measure 'Goals conceded per 90' = DIVIDE(90 * [Keeper goals conceded], [Keeper minutes])
+		formatString: 0.00
+		displayFolder: Goalkeeper Performance
+		lineageTag: e6581096-afbf-4f74-a7eb-8e142f23a7af
+
+	measure 'Top 12 save rate' = VAR Pct = [Qualified save rate] VAR Leaders = TOPN(12, FILTER(ALLSELECTED(Players[Player]), NOT ISBLANK([Qualified save rate])), [Qualified save rate], DESC, Players[Player], ASC) RETURN IF(CONTAINS(Leaders, Players[Player], SELECTEDVALUE(Players[Player])), Pct)
+		formatString: 0.0%
+		displayFolder: Goalkeeper Performance
+		lineageTag: 980bd247-21fd-48dc-b805-41a8cddd268d
+
+	column season_id
+		dataType: int64
+		isHidden
+		lineageTag: 7fdb9a63-6708-4ce3-8aae-b1004f501ada
+		summarizeBy: none
+		sourceColumn: season_id
+
+	column team_id
+		dataType: int64
+		isHidden
+		lineageTag: 2426ea48-7052-4a83-b58d-793f8fc7662a
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column player_id
+		dataType: int64
+		isHidden
+		lineageTag: df6c9083-c8c5-4c5d-8b04-6795f31da2fc
+		summarizeBy: none
+		sourceColumn: player_id
+
+	column matches_played
+		dataType: int64
+		lineageTag: 72ceecd4-7809-4967-9a6f-cee6be92f212
+		summarizeBy: none
+		sourceColumn: matches_played
+
+	column starts
+		dataType: int64
+		lineageTag: 0757c51b-a009-4fc6-8ea4-f3c7696aa861
+		summarizeBy: none
+		sourceColumn: starts
+
+	column minutes
+		dataType: int64
+		lineageTag: 188e4fc4-a1a7-434b-adf0-a1b511357981
+		summarizeBy: none
+		sourceColumn: minutes
+
+	column goals_against
+		dataType: int64
+		lineageTag: a752e739-878a-4e4f-a129-2b132eaf8cfb
+		summarizeBy: none
+		sourceColumn: goals_against
+
+	column shots_on_target_against
+		dataType: int64
+		lineageTag: 0dce3fc3-8ede-4519-b4f6-1f1910dfc63b
+		summarizeBy: none
+		sourceColumn: shots_on_target_against
+
+	column saves
+		dataType: int64
+		lineageTag: 65df619f-9fdc-4dde-92c0-93a367aadd1d
+		summarizeBy: none
+		sourceColumn: saves
+
+	column clean_sheets
+		dataType: int64
+		lineageTag: 4bd665f9-9d1e-4051-8d7d-75e8202cd0f8
+		summarizeBy: none
+		sourceColumn: clean_sheets
+
+	column pk_attempts_faced
+		dataType: int64
+		lineageTag: 59fbdd0f-fa97-4dc0-9cd4-d0cbbb4d0747
+		summarizeBy: none
+		sourceColumn: pk_attempts_faced
+
+	column pk_saved
+		dataType: int64
+		lineageTag: 8187a4b6-aeda-46c5-b946-d2971bf62537
+		summarizeBy: none
+		sourceColumn: pk_saved
+
+	partition 'Keeper seasons' = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"season_id", "team_id", "player_id", "matches_played", "starts", "minutes", "goals_against", "shots_on_target_against", "saves", "clean_sheets", "pk_attempts_faced", "pk_saved"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"season_id", Int64.Type}, {"team_id", Int64.Type}, {"player_id", Int64.Type}, {"matches_played", Int64.Type}, {"starts", Int64.Type}, {"minutes", Int64.Type}, {"goals_against", Int64.Type}, {"shots_on_target_against", Int64.Type}, {"saves", Int64.Type}, {"clean_sheets", Int64.Type}, {"pk_attempts_faced", Int64.Type}, {"pk_saved", Int64.Type}}, "en-US")
+				in Typed
+

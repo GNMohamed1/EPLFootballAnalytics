@@ -1,0 +1,72 @@
+relationship 77bd852f-09be-4e88-8948-6eb5922a24e3
+	fromColumn: Matches.season_id
+	toColumn: Seasons.season_id
+
+relationship d14b8098-0cc7-48e7-aa6a-f8283a6df7a5
+	fromColumn: Standings.season_id
+	toColumn: Seasons.season_id
+
+relationship 5cf392cc-1c10-409a-a878-16a14e7b5aac
+	fromColumn: 'Club splits'.season_id
+	toColumn: Seasons.season_id
+
+relationship 27698e49-540f-4e19-ac12-84ba556f24b9
+	fromColumn: 'Club play'.season_id
+	toColumn: Seasons.season_id
+
+relationship 18152667-f8cf-4d68-9df1-a3651c535250
+	fromColumn: 'Player seasons'.season_id
+	toColumn: Seasons.season_id
+
+relationship d38e1dd7-bd95-4f20-a3a7-0aaf8b701bdf
+	fromColumn: 'Keeper seasons'.season_id
+	toColumn: Seasons.season_id
+
+relationship 2e01ad8e-32d0-4c7c-89c1-8dc97827e76a
+	fromColumn: 'Club keepers'.season_id
+	toColumn: Seasons.season_id
+
+relationship 53d6fc43-8278-4945-a6c9-d562e2415e7e
+	fromColumn: Standings.team_id
+	toColumn: Clubs.team_id
+
+relationship 352e0852-4943-42c5-819f-45676c9042c5
+	fromColumn: 'Club splits'.team_id
+	toColumn: Clubs.team_id
+
+relationship f9c65707-bb0b-4480-8163-f5c3e2faf8f5
+	fromColumn: 'Club play'.team_id
+	toColumn: Clubs.team_id
+
+relationship 76a8bc85-03a0-4eb2-ab58-4c1117162cd1
+	fromColumn: 'Player seasons'.team_id
+	toColumn: Clubs.team_id
+
+relationship a38592b9-db9d-4880-992d-ff1e6d0ecd50
+	fromColumn: 'Keeper seasons'.team_id
+	toColumn: Clubs.team_id
+
+relationship 5c6ab63e-cf8d-4067-8537-7bd307bfd8e6
+	fromColumn: 'Club keepers'.team_id
+	toColumn: Clubs.team_id
+
+relationship 8cea8522-43ee-43e4-a376-723ffd6f1e0d
+	fromColumn: Matches.referee_id
+	toColumn: Referees.referee_id
+
+relationship 21bea5db-3120-4ec2-a8d4-ff32d00ad01f
+	fromColumn: 'Player seasons'.player_id
+	toColumn: Players.player_id
+
+relationship 06d20f4e-0750-430f-b74e-a17c9259c838
+	fromColumn: 'Keeper seasons'.player_id
+	toColumn: Players.player_id
+
+relationship 15ab29a7-b1ce-4c38-8543-5c6db178ac86
+	fromColumn: 'Team matches'.season_id
+	toColumn: Seasons.season_id
+
+relationship 08453c51-f477-4911-a161-44c35e4e14f6
+	fromColumn: 'Team matches'.team_id
+	toColumn: Clubs.team_id
+

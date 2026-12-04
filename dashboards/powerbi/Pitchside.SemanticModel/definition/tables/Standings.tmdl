@@ -1,0 +1,200 @@
+table Standings
+	lineageTag: d9276239-5e33-4966-a67f-e34ac1c0bed4
+
+	/// Net goals divided by club matches played.
+	measure 'Goal difference per match' = DIVIDE([Goal difference], [Club matches])
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Performance comparisons
+		lineageTag: 8658641f-4281-40a3-884c-a2a807fc6985
+
+	measure 'Top-four PPM gap' = [Top four PPM] - [Remaining clubs PPM]
+		formatString: 0.00
+		displayFolder: Advanced Analytics
+		lineageTag: 67e0ac07-dead-487e-a777-c5f41df0f943
+
+	measure 'Remaining clubs PPM' = DIVIDE(CALCULATE([Total Points], REMOVEFILTERS(Clubs), KEEPFILTERS(Standings[league_rank] > 4)), CALCULATE([Club matches], REMOVEFILTERS(Clubs), KEEPFILTERS(Standings[league_rank] > 4)))
+		formatString: 0.00
+		displayFolder: Advanced Analytics
+		lineageTag: db4663eb-a652-417b-b06f-1d81ac5d17d8
+
+	measure 'Top four PPM' = DIVIDE(CALCULATE([Total Points], REMOVEFILTERS(Clubs), KEEPFILTERS(Standings[league_rank] <= 4)), CALCULATE([Club matches], REMOVEFILTERS(Clubs), KEEPFILTERS(Standings[league_rank] <= 4)))
+		formatString: 0.00
+		displayFolder: Advanced Analytics
+		lineageTag: aa998323-5bc8-458e-84d8-7bd60ce6ce20
+
+	measure 'Total Points' = SUM('Standings'[points])
+		formatString: #,0
+		displayFolder: League KPIs
+		lineageTag: 509f6800-4967-40ab-acff-ea8ac46c1005
+
+	measure Wins = SUM('Standings'[won])
+		formatString: #,0
+		displayFolder: League KPIs
+		lineageTag: 38f4738e-edce-427e-bd01-d63e9478a942
+
+	measure Draws = SUM('Standings'[drawn])
+		formatString: #,0
+		displayFolder: League KPIs
+		lineageTag: 8d42042a-389b-4bf1-a84c-aef28c662fd8
+
+	measure Losses = SUM('Standings'[lost])
+		formatString: #,0
+		displayFolder: League KPIs
+		lineageTag: 36917829-cf60-48b5-8bb3-4fc15403260c
+
+	measure 'Goals for' = SUM('Standings'[goals_for])
+		formatString: #,0
+		displayFolder: League KPIs
+		lineageTag: b37878cf-b4a8-4df6-b151-01e661b772bb
+
+	measure 'Goals against' = SUM('Standings'[goals_against])
+		formatString: #,0
+		displayFolder: League KPIs
+		lineageTag: 9bd473e8-bf97-4d7d-b131-f0425b406cc1
+
+	measure 'Goal difference' = SUM('Standings'[goal_diff])
+		formatString: +#,0;-#,0;0
+		displayFolder: League KPIs
+		lineageTag: 07759ecf-2706-434a-884a-0e2496e3c917
+
+	measure 'Club matches' = SUM('Standings'[matches_played])
+		formatString: #,0
+		displayFolder: League KPIs
+		lineageTag: eba0524b-385e-496b-9e52-85dd3f54c10a
+
+	measure Position = SELECTEDVALUE(Standings[league_rank])
+		formatString: 0
+		displayFolder: League KPIs
+		lineageTag: 63a7468a-49bc-4b4d-a666-fd1ceef67a43
+
+	measure 'Points per match' = DIVIDE([Total Points], [Club matches])
+		formatString: 0.00
+		displayFolder: League KPIs
+		lineageTag: d7e3889b-051e-4627-83e2-ac135492c409
+
+	measure Champion = CALCULATE(CONCATENATEX(Standings, RELATED(Clubs[Club]), ", "), KEEPFILTERS(Standings[league_rank] = 1))
+		displayFolder: League KPIs
+		lineageTag: 274c8f1f-be54-42ac-9215-20e0892e674a
+
+	measure 'Champion points' = CALCULATE([Total Points], KEEPFILTERS(Standings[league_rank] = 1))
+		formatString: #,0
+		displayFolder: League KPIs
+		lineageTag: 4f3cb0a9-8280-4cb6-a1e5-735e69a96c30
+
+	measure 'Clubs represented' = DISTINCTCOUNT(Standings[team_id])
+		formatString: #,0
+		displayFolder: League KPIs
+		lineageTag: 7ee86fa3-e826-4641-b310-f2c5ca9e53ea
+
+	measure 'Title-winning clubs' = CALCULATE(DISTINCTCOUNT(Standings[team_id]), Standings[league_rank] = 1)
+		formatString: #,0
+		displayFolder: League KPIs
+		lineageTag: 4032fa0f-2e75-44de-976e-0cc2e82031c9
+
+	column season_id
+		dataType: int64
+		isHidden
+		lineageTag: 63e22cc3-b3ed-4ee2-abb9-768399e8e491
+		summarizeBy: none
+		sourceColumn: season_id
+
+	column team_id
+		dataType: int64
+		isHidden
+		lineageTag: 058d720c-e993-4c9d-b779-0918a3750980
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column league_rank
+		dataType: int64
+		lineageTag: 139cbed6-345d-45c3-b0f7-8af8359092b1
+		summarizeBy: none
+		sourceColumn: league_rank
+
+	column matches_played
+		dataType: int64
+		lineageTag: ecb7b8f4-0e1b-4f1e-bda9-7a2ad5cca838
+		summarizeBy: none
+		sourceColumn: matches_played
+
+	column won
+		dataType: int64
+		lineageTag: b4ff166c-4d83-4e34-81cb-3e966778169e
+		summarizeBy: none
+		sourceColumn: won
+
+	column drawn
+		dataType: int64
+		lineageTag: f94f75f0-0d11-44dd-9a00-d0b6f42caeb9
+		summarizeBy: none
+		sourceColumn: drawn
+
+	column lost
+		dataType: int64
+		lineageTag: a9c29139-5733-445f-a84a-233f52c4cee2
+		summarizeBy: none
+		sourceColumn: lost
+
+	column goals_for
+		dataType: int64
+		lineageTag: fab11370-efbb-403d-8c7c-98289ba7217c
+		summarizeBy: none
+		sourceColumn: goals_for
+
+	column goals_against
+		dataType: int64
+		lineageTag: fe7d633d-697f-4896-ae00-64e6358962b5
+		summarizeBy: none
+		sourceColumn: goals_against
+
+	column goal_diff
+		dataType: int64
+		lineageTag: f335b402-0be4-4390-a80c-478a4e29a47c
+		summarizeBy: none
+		sourceColumn: goal_diff
+
+	column points
+		dataType: int64
+		lineageTag: 2bb9b193-108f-40c8-9026-f97b42e22e13
+		summarizeBy: none
+		sourceColumn: points
+
+	column attendance
+		dataType: int64
+		lineageTag: d24b320b-849d-409b-a411-f9bec04331bc
+		summarizeBy: none
+		sourceColumn: attendance
+
+	column scorer_goals
+		dataType: int64
+		lineageTag: 2676b1a5-ada9-4ded-b078-bea63c80ee44
+		summarizeBy: none
+		sourceColumn: scorer_goals
+
+	column 'Top scorer'
+		dataType: string
+		lineageTag: f8f8d31f-acbc-4ac5-8a56-456aa5253c83
+		summarizeBy: none
+		sourceColumn: Top scorer
+
+	column goalkeeper
+		dataType: string
+		lineageTag: b2353eca-af65-4350-bf6e-831f1b28416a
+		summarizeBy: none
+		sourceColumn: goalkeeper
+
+	column notes
+		dataType: string
+		lineageTag: f891e1c2-6fb5-4a4d-a348-f05f62783333
+		summarizeBy: none
+		sourceColumn: notes
+
+	partition Standings = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"season_id", "team_id", "league_rank", "matches_played", "won", "drawn", "lost", "goals_for", "goals_against", "goal_diff", "points", "attendance", "scorer_goals", "Top scorer", "goalkeeper", "notes"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"season_id", Int64.Type}, {"team_id", Int64.Type}, {"league_rank", Int64.Type}, {"matches_played", Int64.Type}, {"won", Int64.Type}, {"drawn", Int64.Type}, {"lost", Int64.Type}, {"goals_for", Int64.Type}, {"goals_against", Int64.Type}, {"goal_diff", Int64.Type}, {"points", Int64.Type}, {"attendance", Int64.Type}, {"scorer_goals", Int64.Type}, {"Top scorer", type text}, {"goalkeeper", type text}, {"notes", type text}}, "en-US")
+				in Typed
+

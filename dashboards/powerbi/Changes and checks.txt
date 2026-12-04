@@ -1,0 +1,13 @@
+Pitchside improvements
+
+Based on the latest saved PremierLeague_Power project.
+Added a club-match fact with 3,800 rows, one row per club per match. Clubs and Seasons filter it directly with single-direction relationships.
+Added sequence-based rolling five-match form, match-points variation, league comparisons and home-away scoring.
+Insights now responds to season and club selection. Rolling measures require one club and one season, and five completed matches. Sequence is chronological club match number, not official matchweek.
+Added player and goalkeeper selectors and per-90 measures with a 900-minute threshold.
+Measures use logical display folders. All visual field references checked.
+
+Verification limits
+DAX execution, visual rendering, interactions and model canvas arrangement still require Power BI Desktop verification. No ERD was supplied. Official matchweek is absent. Poisson predictions were omitted because a validated predictive specification and holdout evaluation are unavailable.
+
+Open Pitchside.pbip in Power BI Desktop and refresh the embedded snapshot.

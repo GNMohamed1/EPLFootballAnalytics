@@ -1,0 +1,79 @@
+table 'Club keepers'
+	lineageTag: 2331e489-9056-4d2c-8d82-5f6190918a99
+
+	measure 'Club save rate' = DIVIDE(SUM('Club keepers'[saves]), SUM('Club keepers'[shots_on_target_against]))
+		formatString: 0.0%
+		displayFolder: Goalkeeper Performance
+		lineageTag: 2fe0c868-a89f-4cb0-a2cf-948d03a752f3
+
+	column season_id
+		dataType: int64
+		isHidden
+		lineageTag: 55ec1a46-7b4d-4f26-887c-b6f8952883e4
+		summarizeBy: none
+		sourceColumn: season_id
+
+	column team_id
+		dataType: int64
+		isHidden
+		lineageTag: b5af20c1-93e0-4105-9c89-33253e93e4e7
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column matches_played
+		dataType: int64
+		lineageTag: c8403c90-257e-44b6-a7a4-6f173741d6ec
+		summarizeBy: none
+		sourceColumn: matches_played
+
+	column minutes
+		dataType: int64
+		lineageTag: 62d221c1-2a3e-421c-8f83-1e314f65286b
+		summarizeBy: none
+		sourceColumn: minutes
+
+	column goals_against
+		dataType: int64
+		lineageTag: 2b5b1d6b-f50d-4e34-aa14-7b6643f63b30
+		summarizeBy: none
+		sourceColumn: goals_against
+
+	column shots_on_target_against
+		dataType: int64
+		lineageTag: 42401e0b-4217-438d-8d8a-92e50d2817f9
+		summarizeBy: none
+		sourceColumn: shots_on_target_against
+
+	column saves
+		dataType: int64
+		lineageTag: f011ce17-fa94-4426-a678-e41b1ab2ca1d
+		summarizeBy: none
+		sourceColumn: saves
+
+	column clean_sheets
+		dataType: int64
+		lineageTag: 3a396674-79a9-4a47-86b8-05936d8804bd
+		summarizeBy: none
+		sourceColumn: clean_sheets
+
+	column pk_attempts_faced
+		dataType: int64
+		lineageTag: 5d3ec70f-3a04-4806-9bcf-a191934b80f0
+		summarizeBy: none
+		sourceColumn: pk_attempts_faced
+
+	column pk_saved
+		dataType: int64
+		lineageTag: b18d7dfd-a9d1-4f3a-b37e-13b964a764ba
+		summarizeBy: none
+		sourceColumn: pk_saved
+
+	partition 'Club keepers' = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("ZVZLkighCLtQFoKoeJapuf81XgXplp63jiKfJPjzIxB0RzdtMIfYgrQG6Zhov/jRindIn9gGMYyAe4F1wzuGQRwd8osfK2g3iDb4ZOwel0e9vOAbUyAbLVCBviiD2saeEMGM2Fpgm5AhkOYQTbwXnGFXh8iAQzO1El0gY0KaYWfmo0bfkMnbhDUf7y+8BNosOuNY2ZULzwVhx3RhY+Xb/ZP6UohObFi2pX8K59ttn8pPY+zivL4hOrBzJFpgRt8LwjBs2Enu4nNA3CDC1A5sNfqCNl7vcEgmV2CFDIc09g6OHsmNg8uGcWrElMlbZjfuffJJ4Cyfg4nkLjwVwgTbwMzSrd7ewdbNl3fmNv6nBJuXlGAD69vLcywPly+8HMr0J/mykhIFHlBRSF8weE5lXa4n1zpkvjq6MDXG7IXFZV97wTlw6kRJ15GUWR8ZjgERuWoYDy5+ONOibzuHKpxO6YwZNlkDSzr7l+0t2W6Z24U572HYHHvK2CpMKSmkRW6auf3BN4SsehorVN1T+oT4GYtn7lrgsSA+cmqPzvcnOhkjiybjmd3FLdUk68hBI7tyvx2b2YevpzWss5BmZ/uoiGOAFw/7onn2I4jzfg1gWf7EyAfGB5eTgL+9pzhf2BVKxvQGfc1ArlOtDdUjuvG6QcX9tK+RVvPx4GKEFM2K6fmN3z+S26Q9R7ejfVrx6UdUQjY/xC24NyidrAt6ls+C7xKYwYwoM7eAVjyEsw7zLQP0zwHJDeZXWfb3QPegr730LDgnPDQY0O4D11Z8QHVBjPSxp0OzVuCDfVLJ57XCvWMrZrs7sH9gC6dfZUdaxclf9dyhz7Ko90csEqeEszpuvq98GkQtjCXn93UWO9WvXIT9c9+hNFSbscsyv/Whd67pdum9vvpSbNLrbd41h9fwLeiX8vPX2CgrKj//H2df/Lm/xyO/l3/+4Q81SuPtd/zFnkZYvoR7jCfDaxBuUCXlw32ev4C2jwK4z2Kh7Uyx4iscaLP+R+AFpjeHge36S9KvQcTKrQao1yHYO6XF0UhzRALVTwK0APFisAXnN2k0eHwynp/ShX1CbYQKe9Y3oOU74+dp8fCtpKAWAbbYmhTgvO+XH0k//6H2UWA9QL2to5OXg/rnS9OihfN28POnYYE79sbTnyvwtc4CCoE9+0nnZwAxoR4c7Sf/+WHQakGxMqDyc2CyjMFfh7TooNUDJDEFrKzuzX9+6iPJ9dYv/D1XDbM/yiT5Qrb4o2JZdlTAMSdJV30iZN6Z47PFKr6PSlp7ST4+uJ9PaUSnin7/AQ==", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"season_id", "team_id", "matches_played", "minutes", "goals_against", "shots_on_target_against", "saves", "clean_sheets", "pk_attempts_faced", "pk_saved"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"season_id", Int64.Type}, {"team_id", Int64.Type}, {"matches_played", Int64.Type}, {"minutes", Int64.Type}, {"goals_against", Int64.Type}, {"shots_on_target_against", Int64.Type}, {"saves", Int64.Type}, {"clean_sheets", Int64.Type}, {"pk_attempts_faced", Int64.Type}, {"pk_saved", Int64.Type}}, "en-US")
+				in Typed
+

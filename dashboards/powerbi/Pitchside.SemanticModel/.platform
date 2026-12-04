@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Pitchside Premier League"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4f2c6a27-0889-4df2-942f-6f0b52ded081"
+  }
+}

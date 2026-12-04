@@ -1,0 +1,25 @@
+table Referees
+	lineageTag: 0a217b3a-61c1-45ce-8ec9-ae82428dc515
+
+	column referee_id
+		dataType: int64
+		isHidden
+		lineageTag: 408f2bcf-ec88-4422-b3d0-2e63696f668d
+		summarizeBy: none
+		sourceColumn: referee_id
+
+	column Referee
+		dataType: string
+		lineageTag: 3b8322ba-41ef-40c1-bcd8-dd0c26cc205e
+		summarizeBy: none
+		sourceColumn: Referee
+
+	partition Referees = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("TZJNj8IgEIb/CuHMwUI/j1ZXjV2jsSZ7MB6oEiVF2FDU+O83MyVZj88zfLwzcDwmjE5Jo8P5piw9sSMH3siLUW9AMaL32ioPIgVxkG/jEDNGZ6SRT2nl9QYiB7GTr8HhcQWjc1I7ewEoAWbOBQVUAX3Zq5FjNZmA+FFdh5QwuiAraYy8I3NGl6Q9uxAQBaNrUnvn+gE5BV5qY1RckIHYuGEs50DtXQcMmRSMNmThtYpXl8CfbSQVo9//G/iE0Q2Zhl7b2BhPwMyVHIkjOetuD2yOCxBbo5/j2HgK3Eqjh+7hcbQ8Y3T7uSRndEdqaXuFmXkBfNDK2/EteMnonqydjfUK8OOpJsA/ypwxskgYbcnUGB0TC44ihJcyBoUAUUvv41BFCmLl3O+YSGTArbbjTETO6IHUXt5lPKAAscLfcQ3xlhJco32PVAHtXRfndvoD", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"referee_id", "Referee"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"referee_id", Int64.Type}, {"Referee", type text}}, "en-US")
+				in Typed
+
