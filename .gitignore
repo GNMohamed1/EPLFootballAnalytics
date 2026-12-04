@@ -12,14 +12,6 @@ data/processed/*
 !data/processed/.gitkeep
 !data/README.md
 
-# Dashboards: workbooks can embed source data. Commit only data-free versions.
-*.pbix
-*.twbx
-*.hyper
-*.tde
-!dashboards/**/*_nodata.pbix
-!dashboards/**/*_nodata.twbx
-
 # Python / Jupyter
 __pycache__/
 *.py[cod]
